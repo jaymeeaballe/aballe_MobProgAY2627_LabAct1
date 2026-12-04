@@ -21,7 +21,7 @@ class HalluverseApp extends StatelessWidget {
       builder: (context, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Halluverse',
+          title: 'Hallyuverse',
           theme: ThemeData(
             fontFamily: 'Frutiger',
             colorScheme:

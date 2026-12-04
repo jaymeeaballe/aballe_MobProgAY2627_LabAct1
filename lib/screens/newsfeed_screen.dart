@@ -84,8 +84,8 @@ const sampleNewsFeedPosts = <NewsFeedPost>[
   ),
   NewsFeedPost(
     userName: 'Love, Karina',
-    postContent: 'Hi Blinks! How are you all doing? Miss you so much <3',
-    numOfLikes: 900067,
+    postContent: '아 보고싶다아아아아아아아!!!!!!!!!',
+    numOfLikes: 80937,
     date: 'October 28',
     hasImage: true,
     imageAsset: 'assets/images/kar2.jpg',
@@ -94,7 +94,7 @@ const sampleNewsFeedPosts = <NewsFeedPost>[
   NewsFeedPost(
     userName: 'Minjeong Kim',
     postContent: 'Hi, we are aespo',
-    numOfLikes: 900067,
+    numOfLikes: 76067,
     date: 'December 2',
     hasImage: false,
     avatarAsset: 'assets/images/wint.jpeg',
@@ -320,27 +320,63 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
   }
 }
 
-class NewsFeedScreen extends StatelessWidget {
+class NewsFeedScreen extends StatefulWidget {
   const NewsFeedScreen({super.key});
+
+  @override
+  State<NewsFeedScreen> createState() => NewsFeedScreenState();
+}
+
+class NewsFeedScreenState extends State<NewsFeedScreen> {
+  late final ScrollController _scrollController = ScrollController();
+  late final List<GlobalKey> _postKeys = List.generate(
+    sampleNewsFeedPosts.length,
+    (_) => GlobalKey(),
+  );
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  Future<void> scrollToPost(int index) async {
+    final postContext = _postKeys[index].currentContext;
+    if (postContext == null) {
+      throw StateError('The requested post is not available.');
+    }
+
+    await Scrollable.ensureVisible(
+      postContext,
+      duration: const Duration(milliseconds: 400),
+      curve: Curves.easeInOut,
+      alignment: 0.05,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scrollbar(
+      controller: _scrollController,
       thumbVisibility: true,
-      child: ListView.builder(
-        itemCount: sampleNewsFeedPosts.length,
-        itemBuilder: (context, index) {
-          final post = sampleNewsFeedPosts[index];
-          return NewsFeedCard(
-            userName: post.userName,
-            postContent: post.postContent,
-            numOfLikes: post.numOfLikes,
-            date: post.date,
-            hasImage: post.hasImage,
-            imageAsset: post.imageAsset,
-            avatarAsset: post.avatarAsset,
-          );
-        },
+      child: SingleChildScrollView(
+        controller: _scrollController,
+        primary: false,
+        child: Column(
+          children: List.generate(sampleNewsFeedPosts.length, (index) {
+            final post = sampleNewsFeedPosts[index];
+            return NewsFeedCard(
+              key: _postKeys[index],
+              userName: post.userName,
+              postContent: post.postContent,
+              numOfLikes: post.numOfLikes,
+              date: post.date,
+              hasImage: post.hasImage,
+              imageAsset: post.imageAsset,
+              avatarAsset: post.avatarAsset,
+            );
+          }),
+        ),
       ),
     );
   }
