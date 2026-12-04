@@ -1,14 +1,16 @@
-<<<<<<< HEAD
-# Lab Activity 1A: File Structuring | Design Pattern
+# Halluverse
 
-## Name : Jaymee A. Aballe
-## Section & Year : INF 242 3rd Year
+Halluverse is a Flutter social-feed prototype for sharing sample posts from favorite artists and fandoms. The app uses a pastel pink, white, and beige color palette.
 
-## Laboratory Discussion
+## Features
 
-## The project uses separate folders for screens and widgets to make the code more organized and easier to manage. The screens folder contains the Home Screen and News Feed Screen, while the widgets folder contains such as the Custom Text and News Feed Card.
+- Scroll through sample posts with author names, post text, dates, like counts, and optional images or placeholders.
+- Like a post to update its count.
+- Open Notifications to see an entry for every post in the same shared sample-post list.
+- Navigate between Home, Friends, Notifications, and Profile. Friends and Profile currently show placeholder screens.
+- View a dynamic app bar title that follows the selected tab.
 
-## I also added images and profile avatars to make the newsfeed look more realistic. The images are displayed using Flutter's Image widget, while the profile pictures use CircleAvatar. For the Like button, I used a StatefulWidget so the like count can increase or decrease when clicked. It also has the comment and share button.
-=======
-# aballe_MobProgAY2627_LabAct1
->>>>>>> ec7c31fcebf65565ce3a519fab93610a91b15ee1
+# Jaymee Aballe
+# INF 247
+
+
