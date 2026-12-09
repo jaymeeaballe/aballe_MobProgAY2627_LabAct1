@@ -3,10 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import '../constants.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, this.initialIndex = 0})
-    : assert(initialIndex >= 0 && initialIndex < 2);
+    : assert(initialIndex >= 0 && initialIndex < 3);
 
   final int initialIndex;
 
@@ -20,7 +21,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final GlobalKey<NewsFeedScreenState> _newsFeedKey =
       GlobalKey<NewsFeedScreenState>();
 
-  static const _titles = ['Hallyuverse', 'Notifications'];
+  static const _titles = ['Hallyuverse', 'Notifications', 'Profile'];
 
   @override
   void initState() {
@@ -73,6 +74,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           NewsFeedScreen(key: _newsFeedKey),
           NotificationScreen(onPostTap: _openPost),
+          const ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {
@@ -105,6 +107,11 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.notifications_none),
             activeIcon: Icon(Icons.notifications),
             label: 'Notifications',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person_outline),
+            activeIcon: Icon(Icons.person),
+            label: 'Profile',
           ),
         ],
       ),

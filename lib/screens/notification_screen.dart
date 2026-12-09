@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
+import '../widgets/custom_info.dart' as info;
 import 'newsfeed_screen.dart';
-import '../widgets/notification.dart' as notif;
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key, required this.onPostTap});
@@ -37,12 +37,13 @@ class _NotificationScreenState extends State<NotificationScreen> {
           itemCount: sampleNewsFeedPosts.length,
           itemBuilder: (context, index) {
             final post = sampleNewsFeedPosts[index];
-            return notif.Notification(
+            return info.CustomInfo(
               onTap: () => widget.onPostTap(index),
               name: post.userName,
               post: post.postContent,
               description: post.date,
               avatarAsset: post.avatarAsset,
+              avatarUrl: post.avatarUrl,
             );
           },
           separatorBuilder: (context, index) => const Divider(height: 1),

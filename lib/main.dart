@@ -46,6 +46,7 @@ class HalluverseApp extends StatelessWidget {
             '/home': (context) => const HomeScreen(),
             '/newsfeed': (context) => const NewsFeedScreen(),
             '/notifications': (context) => const HomeScreen(initialIndex: 1),
+            '/profile': (context) => const HomeScreen(initialIndex: 2),
           },
         );
       },
