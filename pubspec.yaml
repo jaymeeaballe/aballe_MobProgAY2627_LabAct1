@@ -1,5 +1,5 @@
 name: aballe_mobprog
-description: "Halluverse - a social space for your favorite artists and fandoms."
+description: "Hallyuverse - a social space for your favorite artists and fandoms."
 publish_to: 'none'
 version: 0.1.0+1
 
@@ -24,7 +24,7 @@ flutter:
     - assets/images/
     - assets/icons/
 
-fonts: 
+  fonts:
     - family: Frutiger
       fonts:
         - asset: assets/fonts/FrutigerLTStd-Roman.otf

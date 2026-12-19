@@ -2,73 +2,69 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
+import '../screens/detail_screen.dart';
 import 'custom_text.dart';
 
-class CustomInfo extends StatelessWidget {
-  const CustomInfo({
+/// Formerly `Notification` (Lab 2/3). Tapping it opens the [DetailScreen]
+/// unless [atProfile] is true.
+class CustomInformation extends StatelessWidget {
+  const CustomInformation({
     super.key,
-    required this.onTap,
     required this.name,
     required this.post,
     required this.description,
-    this.avatarAsset,
-    this.avatarUrl,
+    required this.date,
+    required this.numOfLikes,
+    this.icon = const Icon(Icons.person, color: APP_PRIMARY_DARK),
+    this.profileImageUrl = '',
+    this.imageUrl = '',
+    this.atProfile = false,
   });
 
-  final VoidCallback onTap;
   final String name;
-  final String post;
-  final String description;
-  final String? avatarAsset;
-  final String? avatarUrl;
+  final String post; // shown as "Posted: ..."
+  final String description; // the post content
+  final Icon icon; // fallback when there is no profile image
+  final String profileImageUrl;
+  final String date;
+  final int numOfLikes;
+  final String imageUrl;
+  final bool atProfile;
 
   @override
   Widget build(BuildContext context) {
-    final asset = avatarAsset?.trim();
-    final url = avatarUrl?.trim();
+    final avatar = imageProviderFor(profileImageUrl);
 
     return InkWell(
-      onTap: onTap,
+      onTap: atProfile
+          ? null
+          : () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => DetailScreen(
+                    userName: name,
+                    postContent: description,
+                    date: date,
+                    numOfLikes: numOfLikes,
+                    imageUrl: imageUrl,
+                    profileImageUrl: profileImageUrl,
+                  ),
+                ),
+              );
+            },
       child: Container(
         padding: EdgeInsets.all(ScreenUtil().setSp(15)),
         child: Row(
           children: [
+            // Enhancement 2: the notification icon is an image,
+            // and falls back to a person icon when there is no image.
             CircleAvatar(
               radius: ScreenUtil().setSp(25),
               backgroundColor: APP_PRIMARY_LIGHT,
-              child: asset != null && asset.isNotEmpty
-                  ? ClipOval(
-                      child: Image.asset(
-                        asset,
-                        width: ScreenUtil().setWidth(50),
-                        height: ScreenUtil().setHeight(50),
-                        fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) => Icon(
-                          Icons.person,
-                          size: ScreenUtil().setSp(30),
-                          color: APP_PRIMARY_DARK,
-                        ),
-                      ),
-                    )
-                  : url != null && url.isNotEmpty
-                  ? ClipOval(
-                      child: Image.network(
-                        url,
-                        width: ScreenUtil().setWidth(50),
-                        height: ScreenUtil().setHeight(50),
-                        fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) => Icon(
-                          Icons.person,
-                          size: ScreenUtil().setSp(30),
-                          color: APP_PRIMARY_DARK,
-                        ),
-                      ),
-                    )
-                  : Icon(
-                      Icons.person,
-                      size: ScreenUtil().setSp(30),
-                      color: APP_PRIMARY_DARK,
-                    ),
+              backgroundImage: avatar,
+              onBackgroundImageError: avatar == null ? null : (_, _) {},
+              child: avatar == null ? icon : null,
             ),
             SizedBox(width: ScreenUtil().setWidth(10)),
             Expanded(
@@ -86,16 +82,20 @@ class CustomInfo extends StatelessWidget {
                     fontSize: ScreenUtil().setSp(13),
                     color: APP_TEXT,
                   ),
-                  CustomText(
-                    text: description,
-                    fontSize: ScreenUtil().setSp(12),
-                    color: APP_MUTED_TEXT,
-                    fontStyle: FontStyle.italic,
+                  Text(
+                    description,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: ScreenUtil().setSp(12),
+                      color: APP_MUTED_TEXT,
+                      fontStyle: FontStyle.italic,
+                    ),
                   ),
                 ],
               ),
             ),
-            const Spacer(),
             const Icon(Icons.more_horiz, color: APP_TEXT),
           ],
         ),

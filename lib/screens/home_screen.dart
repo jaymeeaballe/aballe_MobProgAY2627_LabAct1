@@ -18,8 +18,6 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   late int selectedIndex;
   late final PageController pageController;
-  final GlobalKey<NewsFeedScreenState> _newsFeedKey =
-      GlobalKey<NewsFeedScreenState>();
 
   static const _titles = ['Hallyuverse', 'Notifications', 'Profile'];
 
@@ -34,21 +32,6 @@ class _HomeScreenState extends State<HomeScreen> {
   void dispose() {
     pageController.dispose();
     super.dispose();
-  }
-
-  Future<void> _openPost(int index) async {
-    await pageController.animateToPage(
-      0,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeInOut,
-    );
-
-    final newsFeedState = _newsFeedKey.currentState;
-    if (newsFeedState == null) {
-      throw StateError('The newsfeed is not ready.');
-    }
-
-    await newsFeedState.scrollToPost(index);
   }
 
   @override
@@ -72,8 +55,8 @@ class _HomeScreenState extends State<HomeScreen> {
       body: PageView(
         controller: pageController,
         children: [
-          NewsFeedScreen(key: _newsFeedKey),
-          NotificationScreen(onPostTap: _openPost),
+          const NewsFeedScreen(),
+          const NotificationScreen(),
           const ProfileScreen(),
         ],
         onPageChanged: (page) {

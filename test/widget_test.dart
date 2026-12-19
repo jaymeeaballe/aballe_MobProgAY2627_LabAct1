@@ -1,56 +1,29 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:aballe_mobprog/main.dart';
 
 void main() {
-  testWidgets('App launches successfully', (WidgetTester tester) async {
+  testWidgets('App launches on the newsfeed', (WidgetTester tester) async {
     await tester.pumpWidget(const HalluverseApp());
 
     expect(find.byType(MaterialApp), findsOneWidget);
-    expect(find.text('halluverse'), findsOneWidget);
-    expect(find.byIcon(Icons.people_outline), findsOneWidget);
+    expect(find.text('Hallyuverse'), findsOneWidget);
+    expect(find.byIcon(Icons.notifications_none), findsOneWidget);
     expect(find.byIcon(Icons.person_outline), findsOneWidget);
-
-    await tester.tap(find.byIcon(Icons.notifications_none));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Notifications'), findsNWidgets(2));
-    expect(find.text('JK'), findsOneWidget);
-    expect(find.text('October 11 • 1000000 likes'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.text('Hanni Bar'),
-      500,
-      scrollable: find.descendant(
-        of: find.byType(ListView),
-        matching: find.byType(Scrollable),
-      ),
-    );
-    expect(find.text('Hanni Bar'), findsOneWidget);
-
-    await tester.tap(find.byIcon(Icons.people_outline));
-    await tester.pumpAndSettle();
-    expect(find.text('Friends coming soon'), findsOneWidget);
-
-    await tester.tap(find.byIcon(Icons.person_outline));
-    await tester.pumpAndSettle();
-    expect(find.text('Profile coming soon'), findsOneWidget);
   });
 
-  testWidgets('Newsfeed can scroll to later cards', (
+  testWidgets('Tapping a post opens the detail screen and likes increment', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const HalluverseApp());
 
-    await tester.scrollUntilVisible(
-      find.text('Hanni Bar'),
-      500,
-      scrollable: find.descendant(
-        of: find.byType(SingleChildScrollView),
-        matching: find.byType(Scrollable),
-      ),
-    );
+    await tester.tap(find.text('Jungkook Jeon').first);
     await tester.pumpAndSettle();
 
-    expect(find.text('Hanni Bar'), findsOneWidget);
+    // Detail screen shows the like count of the post (1000000).
+    expect(find.text('1000000'), findsWidgets);
+    await tester.tap(find.byIcon(Icons.thumb_up).last);
+    await tester.pumpAndSettle();
+    expect(find.text('1000001'), findsOneWidget);
   });
 }

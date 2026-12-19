@@ -1,12 +1,55 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../data/profile_posts.dart';
 import '../widgets/custom_button.dart';
 import '../widgets/custom_text.dart';
 import '../widgets/post_card.dart';
 
 import '../constants.dart';
+
+// Posts shown in the Posts and Photos tabs of the profile.
+const List<Map<String, dynamic>> profilePosts = [
+  {
+    'userName': 'Jaymee Aballe',
+    'postContent': 'my bangpink heart 🥹',
+    'numOfLikes': 795236,
+    'date': 'December 9',
+    'imageUrl': 'assets/images/jk.jpeg',
+    'profileImageUrl': 'assets/images/me.jpg',
+  },
+  {
+    'userName': 'Jaymee Aballe',
+    'postContent': 'lily 🐶',
+    'numOfLikes': 113234,
+    'date': 'December 8',
+    'imageUrl': 'assets/images/lily.jpg',
+    'profileImageUrl': 'assets/images/me.jpg',
+  },
+  {
+    'userName': 'Jaymee Aballe',
+    'postContent': 'missing jill, run free our angel. hope youre with mom, lala, jackson, and bella now. we love you and miss you so much. 💔',
+    'numOfLikes': 124213,
+    'date': 'December 6',
+    'imageUrl': 'assets/images/jill.jpg',
+    'profileImageUrl': 'assets/images/me.jpg',
+  },
+  {
+    'userName': 'Jaymee Aballe',
+    'postContent': 'when in boracay <3',
+    'numOfLikes': 118722,
+    'date': 'November 24',
+    'imageUrl': 'assets/images/bora.jpg',
+    'profileImageUrl': 'assets/images/me.jpg',
+  },
+  {
+    'userName': 'Jaymee Aballe',
+    'postContent': 'Happy birthday to me.',
+    'numOfLikes': 993475,
+    'date': 'October 24',
+    'imageUrl': 'assets/images/bday.jpg',
+    'profileImageUrl': 'assets/images/me.jpg',
+  },
+];
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -19,7 +62,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   static const _profileName = 'Jaymee Aballe';
   static const _followerCount = '1M';
   static const _followingCount = '1';
-  static const _aboutText = 'memento vivere, A kpop enthusiast, and an IT student.';
+  static const _aboutText =
+      'memento vivere, A kpop enthusiast, and an IT student.';
 
   @override
   Widget build(BuildContext context) {
@@ -54,8 +98,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       children: [
                         const CircleAvatar(
                           radius: 50,
-                          backgroundImage: AssetImage('assets/images/me.jpg'
-                          ),
+                          backgroundImage: AssetImage('assets/images/me.jpg'),
                         ),
                         Positioned(
                           bottom: 0,
@@ -190,15 +233,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
       padding: const EdgeInsets.only(top: 8),
       children: profilePosts.map((post) {
         return PostCard(
-          userName: post.userName,
-          postContent: post.postContent,
-          numOfLikes: post.numOfLikes,
-          date: post.date,
-          hasImage: post.hasImage,
-          imageAsset: post.imageAsset,
-          imageUrl: post.imageUrl,
-          avatarAsset: post.avatarAsset,
-          avatarUrl: post.avatarUrl,
+          userName: post['userName'] as String,
+          postContent: post['postContent'] as String,
+          numOfLikes: post['numOfLikes'] as int,
+          date: post['date'] as String,
+          imageUrl: post['imageUrl'] as String,
+          profileImageUrl: post['profileImageUrl'] as String,
         );
       }).toList(),
     );
@@ -234,12 +274,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Widget _photos() {
     final photos = profilePosts
-        .where(
-          (post) =>
-              post.hasImage &&
-              ((post.imageAsset?.trim().isNotEmpty ?? false) ||
-                  (post.imageUrl?.trim().isNotEmpty ?? false)),
-        )
+        .where((post) => (post['imageUrl'] as String).trim().isNotEmpty)
         .toList();
 
     if (photos.isEmpty) {
@@ -256,21 +291,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
       itemCount: photos.length,
       itemBuilder: (context, index) {
-        final post = photos[index];
-        final asset = post.imageAsset?.trim();
-        final url = post.imageUrl?.trim();
+        final provider = imageProviderFor(photos[index]['imageUrl'] as String);
 
         return ClipRRect(
           borderRadius: BorderRadius.circular(8),
-          child: asset != null && asset.isNotEmpty
-              ? Image.asset(
-                  asset,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) =>
-                      _photoPlaceholder(),
-                )
-              : Image.network(
-                  url!,
+          child: provider == null
+              ? _photoPlaceholder()
+              : Image(
+                  image: provider,
                   fit: BoxFit.cover,
                   errorBuilder: (context, error, stackTrace) =>
                       _photoPlaceholder(),
