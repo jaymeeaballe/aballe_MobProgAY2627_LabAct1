@@ -20,7 +20,7 @@ void main() {
     await tester.tap(find.text('Jungkook Jeon').first);
     await tester.pumpAndSettle();
 
-    // Detail screen shows the like count of the post (1000000).
+  // Detail screen shows the like count of the post (1000000).
     expect(find.text('1000000'), findsWidgets);
     await tester.tap(find.byIcon(Icons.thumb_up).last);
     await tester.pumpAndSettle();
